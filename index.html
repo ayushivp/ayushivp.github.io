@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayushi Prajapati | Software developer in the making</title>
+<meta name="claude:search" content="Personal portfolio of Ayushi Prajapati, a computer science student at Wilfrid Laurier University seeking a software engineering internship. Dark black and light pink developer-style page with project cards for a storefront, a routing simulation, a React Native camera app and a hackathon concept, plus a small interactive Dijkstra demo. Similar to a developer portfolio or terminal-themed resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090C;--panel:#111116;--line:#2B2430;--ink:#F5EFF2;--muted:#A99FA8;--pink:#FFC4DC;--pink2:#FF8FBF;--bar:#09090C;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px));background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 80% 0%,rgba(255,196,220,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,143,191,.1),transparent 70%),linear-gradient(var(--bg),transparent 30%,var(--bg) 100%);pointer-events:none;z-index:-1}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:20}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(9,9,12,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.4rem}
+.logo{font:500 .95rem "JetBrains Mono",monospace;text-decoration:none;color:var(--pink)}
+nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;overflow-x:auto;font:400 .85rem "JetBrains Mono",monospace}
+nav ul a{text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .2s}
+nav ul a:hover{color:var(--pink)}
+.hero{padding:clamp(3.5rem,9vw,6.5rem) 0 clamp(3rem,7vw,5rem);display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.tag{font:400 .9rem "JetBrains Mono",monospace;color:var(--pink);margin:0 0 1rem}
+h1{font-size:clamp(2.7rem,7.5vw,5.2rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+h1 em{font-style:normal;color:var(--pink)}
+.swap{font:400 clamp(1rem,2.2vw,1.2rem) "JetBrains Mono",monospace;color:var(--muted);margin:1.4rem 0 0;min-height:1.8em}
+.swap b{color:var(--ink);font-weight:500}
+.cur{display:inline-block;width:.6ch;height:1.1em;background:var(--pink);vertical-align:-.2em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:34rem;margin:1.4rem 0 0;color:#DDD3DA;font-size:1.12rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-block;padding:.65rem 1.2rem;border:1px solid var(--pink);border-radius:8px;font:500 .9rem "JetBrains Mono",monospace;text-decoration:none;color:var(--pink);background:transparent;cursor:pointer;transition:all .2s}
+.btn:hover{background:var(--pink);color:#09090C;box-shadow:0 0 24px rgba(255,196,220,.35)}
+.btn.main{background:var(--pink);color:#09090C}
+.btn.main:hover{background:var(--pink2);border-color:var(--pink2)}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.win>.bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-bottom:1px solid var(--line);font:400 .78rem "JetBrains Mono",monospace;color:var(--muted)}
+.win>.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win>.bar i:first-child{background:var(--pink2)}
+.win>.bar span{margin-left:.6rem}
+.code{margin:0;padding:1.2rem 1.3rem;font:400 .9rem/1.8 "JetBrains Mono",monospace;overflow-x:auto;color:#DDD3DA}
+.k{color:var(--pink)}.s{color:#FFE3EE}.c{color:var(--muted)}
+section{padding:clamp(2.6rem,6vw,4rem) 0}
+.lbl{font:400 .9rem "JetBrains Mono",monospace;color:var(--pink);margin:0 0 .6rem}
+h2{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 .8rem;font-weight:700}
+.sub{color:var(--muted);max-width:40rem;margin:0 0 2.2rem}
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 10px 40px rgba(255,196,220,.1)}
+.cb{padding:1.3rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+.cb h3{font-size:1.55rem;margin:0;letter-spacing:-.02em}
+.role{font:400 .82rem "JetBrains Mono",monospace;color:var(--pink);margin:0}
+.cb p{margin:0;color:#DDD3DA;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:.05rem .6rem;font:400 .78rem "JetBrains Mono",monospace;color:var(--muted)}
+.note{font:400 .8rem/1.5 "JetBrains Mono",monospace!important;color:var(--muted)!important}
+.go{margin-top:auto;font:500 .88rem "JetBrains Mono",monospace;color:var(--pink);text-decoration:none}
+.go:hover{text-decoration:underline;text-underline-offset:4px}
+.links{margin-top:auto;display:flex;gap:1.3rem;flex-wrap:wrap}.links .go{margin-top:0}
+#net{width:100%;height:auto;display:block;touch-action:manipulation}
+#net line{stroke:#5A4C58;stroke-width:2;transition:all .3s}
+#net line.path{stroke:var(--pink);stroke-width:5}
+#net line.broken{stroke:#FF6B7A;stroke-dasharray:6 6}
+#net text.w{font:400 11px "JetBrains Mono",monospace;fill:var(--muted);text-anchor:middle}
+#net .n circle{fill:var(--panel);stroke:var(--pink);stroke-width:2;transition:fill .25s}
+#net .n text{font:500 12px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle;pointer-events:none}
+#net .n{cursor:pointer}
+#net .n:hover circle{fill:#3A2A35}
+#net .n.vis circle{fill:#4A3340}
+#net .n.sel circle,#net .n.end circle{fill:var(--pink)}
+#net .n.sel text,#net .n.end text{fill:#09090C}
+.lab{padding:clamp(.8rem,2.5vw,1.4rem)}
+.ctl{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding:0 .4rem .4rem}
+#say{margin:0;flex:1 1 260px;font:400 .88rem/1.6 "JetBrains Mono",monospace;color:#DDD3DA;min-height:3em}
+.btn.sm{padding:.4rem .9rem;font-size:.82rem}
+.btn:disabled{opacity:.35;pointer-events:none}
+.about{display:grid;gap:2.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.about p{margin:0 0 1.1rem;color:#DDD3DA}
+.about p:first-child{font-size:1.25rem;color:var(--ink)}
+.list{margin:0;padding:1.2rem 1.3rem 1.3rem 2.4rem;font:400 .9rem/1.9 "JetBrains Mono",monospace;color:#DDD3DA}
+.list li::marker{color:var(--pink)}
+.stack{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.stack .win p{margin:0;padding:1rem 1.2rem 1.2rem;font-size:.98rem;color:#DDD3DA}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl time{font:400 .82rem "JetBrains Mono",monospace;color:var(--pink);padding-top:.25rem}
+.tl b{font-weight:500}.tl span{display:block;color:var(--muted);font-size:.95rem}
+@media (max-width:560px){.tl li{grid-template-columns:1fr;gap:.2rem}}
+.contact{border:1px solid var(--pink);border-radius:16px;padding:clamp(2rem,6vw,3.6rem) clamp(1.2rem,4vw,3rem);background:linear-gradient(135deg,rgba(255,196,220,.1),transparent 60%)}
+.contact p.big{max-width:34rem;font-size:1.15rem;color:#DDD3DA;margin:0}
+footer{padding:2rem 0 3rem;color:var(--muted);font:400 .8rem "JetBrains Mono",monospace}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<nav><div class="wrap"><a class="logo" href="#top">~/ayushi</a>
+<ul><li><a href="#work">work</a></li><li><a href="#lab">lab</a></li><li><a href="#about">about</a></li><li><a href="#stack">stack</a></li><li><a href="Ayushi_Prajapati_Resume.pdf" target="_blank" rel="noopener">resume</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
+
+<main class="wrap" id="top">
+<header class="hero">
+<div>
+<p class="tag">// welcome in</p>
+<h1>Pull up a chair. I’m <em>Ayushi.</em></h1>
+<p class="swap">&gt; <b id="swap">chasing the moment it finally works</b><span class="cur"></span></p>
+<p class="lede">This is where I build things, break them, and get far too excited when they finally work. I’m a Computer Science student at Laurier who loves where technology and creativity meet, and I’m looking for a software engineering internship in 2027.</p>
+<div class="cta"><a class="btn main" href="#work">see the work</a><a class="btn" href="Ayushi_Prajapati_Resume.pdf" target="_blank" rel="noopener">view resume</a><a class="btn" href="#contact">say hello</a></div>
+</div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>profile.js</span></div>
+<pre class="code"><span class="k">const</span> ayushi = {
+  <span class="k">name</span>:     <span class="s">"Ayushi Prajapati"</span>,
+  <span class="k">studying</span>: <span class="s">"Computer Science, Laurier"</span>,
+  <span class="k">graduating</span>: <span class="s">2028</span>,
+  <span class="k">looking</span>:  <span class="s">"SWE internship, 2027"</span>,
+  <span class="k">loves</span>:    [<span class="s">"building"</span>, <span class="s">"debugging"</span>,
+            <span class="s">"the moment it works"</span>],
+  <span class="k">fuel</span>:     <span class="s">"curiosity"</span>,
+};</pre></div>
+</header>
+
+<section id="work" class="rv">
+<p class="lbl">// 01 work</p>
+<h2>Things I’ve built</h2>
+<p class="sub">Some of these were team efforts and some are mine alone. Each one says which, and what I did.</p>
+<div class="grid">
+
+<article class="win card"><div class="bar"><i></i><i></i><i></i><span>espresso-edit/</span></div>
+<div class="cb"><h3>The Espresso Edit</h3><p class="role">team project · product owner + developer</p>
+<p>A coffee equipment store built across a full semester and three sprints. I built the catalogue with search, filters and sorting, the product pages, an admin tool for managing products, and the Features, Journal, Shipping &amp; Returns and FAQ pages. I wired a teammate’s cart into the storefront, and as Product Owner I set sprint priorities and signed off the final build.</p>
+<ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul>
+<p class="note">A prototype with a demo checkout. No real payments.</p>
+<div class="links"><a class="go" href="https://ayushivp.github.io/CP317-Final-Sprint/" target="_blank" rel="noopener">live site →</a><a class="go" href="https://us04web.zoom.us/clips/share/e3jTOquaQwu6-uvLvjKjkg" target="_blank" rel="noopener">storefront demo →</a><a class="go" href="https://us04web.zoom.us/clips/share/88kTFVHATKCmP50iQmcZ7A" target="_blank" rel="noopener">admin demo →</a><a class="go" href="https://github.com/ayushivp/CP317-Final-Sprint" target="_blank" rel="noopener">view source →</a></div></div></article>
+
+<article class="win card"><div class="bar"><i></i><i></i><i></i><span>routing-simulation/</span></div>
+<div class="cb"><h3>Network Routing Simulation</h3><p class="role">team project of 4 · CP372</p>
+<p>Ten routers, weighted links, and Dijkstra’s algorithm hunting for the cheapest path. It builds routing tables, forwards packets, and recalculates when a link fails. We stress-tested it on networks of 10, 20, 50 and 100 routers and charted what happened.</p>
+<ul class="chips"><li>Python</li><li>Dijkstra</li><li>Matplotlib</li></ul>
+<p class="note">A centralized simulation, not a distributed routing protocol.</p>
+<a class="go" href="https://github.com/ayushivp/CP372-Assignment-3" target="_blank" rel="noopener">view source →</a></div></article>
+
+<article class="win card"><div class="bar"><i></i><i></i><i></i><span>clean-hd-camera/</span></div>
+<div class="cb"><h3>Clean HD Camera</h3><p class="role">personal project · in progress</p>
+<p>My first personal software project: a camera app I wanted to exist. Photo and video, zoom, flash modes, tap-to-focus, exposure and a rule-of-thirds grid. I tested it on Windows and an iPhone, and learned that some bugs only appear on one of them.</p>
+<ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li></ul>
+<a class="go" href="https://github.com/ayushivp/clean-hd-camera" target="_blank" rel="noopener">view source →</a></div></article>
+
+<article class="win card"><div class="bar"><i></i><i></i><i></i><span>scotia-launchpad/</span></div>
+<div class="cb"><h3>Scotia LaunchPad</h3><p class="role">hackathon · team of 4 · [case]Hacks 2026</p>
+<p>New investors get buried in jargon, fees and endless choices. Our concept walks people from saving to investing one confident step at a time. We built it over one very sleepy weekend and pitched on three hours of sleep. We didn’t make the finals, but I left hooked on rapid prototyping.</p>
+<ul class="chips"><li>product thinking</li><li>prototyping</li><li>pitching</li></ul>
+<p class="note">A hackathon concept and prototype, not a shipped product.</p></div></article>
+
+<article class="win card"><div class="bar"><i></i><i></i><i></i><span>ai-chatbot/</span></div>
+<div class="cb"><h3>AI Chatbot</h3><p class="role">personal project · early days</p>
+<p>I’m building a chatbot to understand how conversations, REST APIs and backend design fit together, and learning AWS along the way. There’s nothing to demo yet, but it’s the project I’m most excited to grow.</p>
+<ul class="chips"><li>Python</li><li>REST APIs</li><li>AWS (learning)</li></ul></div></article>
+
+</div>
+</section>
+
+<section id="lab" class="rv">
+<p class="lbl">// 02 lab</p>
+<h2>Dijkstra, live</h2>
+<p class="sub">A small interactive I wrote to show the idea behind my routing project. The project itself is in Python, and this one runs right here in your browser. Click two routers, then break a link and watch it find a way around.</p>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>dijkstra-demo</span></div>
+<div class="lab"><svg id="net" viewBox="0 0 640 330" role="group" aria-label="A network of ten routers"></svg>
+<div class="ctl"><p id="say" role="status">&gt; pick a starting router</p>
+<button class="btn sm" id="brk" type="button" disabled>break a link</button>
+<button class="btn sm" id="rst" type="button">reset</button></div></div></div>
+</section>
+
+<section id="about" class="rv">
+<p class="lbl">// 03 about</p>
+<h2>The person behind the commits</h2>
+<div class="about">
+<div>
+<p>I learn by making things, taking them apart when they break, and trying again until it clicks. That moment when it finally works is my favourite part of this whole field.</p>
+<p>A team project showed me I love two sides of building: sitting down to write the code, and asking what we’re really making, why, and for whom. As Product Owner I got to do both, and I want a career where I keep doing both.</p>
+<p>I’m early in my journey and proud of how fast I’m moving. I want to work on real projects, learn from people better than me, and keep making things I’m excited to show people.</p>
+</div>
+<aside class="win"><div class="bar"><i></i><i></i><i></i><span>now.md</span></div>
+<ul class="list"><li>building my AI chatbot</li><li>practising data structures and algorithms</li><li>learning AWS and backend development</li><li>looking for a 2027 software engineering internship</li></ul></aside>
+</div>
+</section>
+
+<section id="stack" class="rv">
+<p class="lbl">// 04 stack</p>
+<h2>What I work with</h2>
+<div class="stack">
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>languages</span></div><p>Java, Python, JavaScript, TypeScript, SQL, HTML and CSS</p></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>tools</span></div><p>React Native, Expo, Git, GitHub, REST APIs, VS Code</p></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>foundations</span></div><p>Object-oriented programming, data structures and algorithms, debugging</p></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>exploring</span></div><p>Backend development, AI-powered apps, AWS</p></div>
+</div>
+</section>
+
+<section class="rv">
+<p class="lbl">// 05 path</p>
+<h2>School and learning</h2>
+<ul class="tl">
+<li><time>2023 → 2028</time><div><b>BSc (Honours), Computer Science</b><span>Wilfrid Laurier University, Waterloo, Ontario</span></div></li>
+<li><time>2026</time><div><b>[case]Hacks, hosted by Scotiabank</b><span>Hackathon with business-case and AI-assisted prototyping workshops</span></div></li>
+<li><time>2025 → 2026</time><div><b>Marketing Team Member, Change Makers Club (Verdanza)</b><span>Marketing team</span></div></li>
+<li><time>Sep 2025</time><div><b>Orientation Icebreaker Volunteer</b><span>Wilfrid Laurier University, part of a team of 10+</span></div></li>
+<li><time>Nov 2025</time><div><b>AWS Bootcamp, Thinkcloudly</b><span>Certificate of participation</span></div></li>
+<li><time>Apr 2025</time><div><b>Learn Java, Codecademy</b></div></li>
+<li><time>Dec 2024</time><div><b>Data Structures and Algorithms with Python, Codecademy</b></div></li>
+</ul>
+</section>
+
+<section id="contact" class="rv">
+<div class="contact">
+<p class="lbl">// 06 contact</p>
+<h2>Let’s build something.</h2>
+<p class="big">If you’re hiring interns, building something interesting, or just want to talk about code, I’d love to hear from you.</p>
+<div class="cta"><a class="btn main" href="mailto:ayushivp@yahoo.com">ayushivp@yahoo.com</a><a class="btn" href="Ayushi_Prajapati_Resume.pdf" target="_blank" rel="noopener">resume</a><a class="btn" href="https://www.linkedin.com/in/ayushivp/" target="_blank" rel="noopener">linkedin</a><a class="btn" href="https://github.com/ayushivp" target="_blank" rel="noopener">github</a></div>
+</div>
+</section>
+</main>
+<footer class="wrap">© 2026 Ayushi Prajapati</footer>
+
+<script>
+(function(){
+var words=["chasing the moment it finally works","turning ideas into things people can use","mixing technology with creativity","making algorithms move"];
+var el=document.getElementById("swap"),wi=0,ci=words[0].length,del=true,still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!still)(function tick(){var w=words[wi];if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length)del=true}
+el.textContent=words[wi].slice(0,Math.max(ci,0));var wait=del&&ci>=words[wi].length-1?1700:(del?28:55);setTimeout(tick,ci===words[wi].length&&!del?1700:wait)})();
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)})}else{document.querySelectorAll(".rv").forEach(function(n){n.classList.add("in")})}
+
+var N=[[60,170],[150,60],[150,270],[260,160],[300,40],[320,290],[430,150],[480,50],[500,270],[590,160]];
+var E=[[0,1,4],[0,2,5],[1,3,6],[2,3,3],[1,4,7],[3,5,5],[3,6,8],[4,7,4],[5,8,6],[6,7,3],[6,8,4],[6,9,5],[8,9,3],[2,5,8]];
+var svg=document.getElementById("net"),say=document.getElementById("say"),brk=document.getElementById("brk"),rst=document.getElementById("rst");
+var NS="http://www.w3.org/2000/svg",lines=[],nodes=[],sel=[],broken=-1,timers=[],pathEdges=[];
+function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+E.forEach(function(e){var a=N[e[0]],b=N[e[1]];var l=mk("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1]});svg.appendChild(l);lines.push(l);
+var t=mk("text",{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2-7,"class":"w"});t.textContent=e[2];svg.appendChild(t)});
+N.forEach(function(p,k){var g=mk("g",{"class":"n",tabindex:0,role:"button","aria-label":"Router R"+(k+1)});
+g.appendChild(mk("circle",{cx:p[0],cy:p[1],r:20}));var t=mk("text",{x:p[0],y:p[1]+4});t.textContent="R"+(k+1);g.appendChild(t);
+g.addEventListener("click",function(){pick(k)});g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick(k)}});
+svg.appendChild(g);nodes.push(g)});
+function clear(){timers.forEach(clearTimeout);timers=[];nodes.forEach(function(n){n.setAttribute("class","n")});lines.forEach(function(l,k){l.setAttribute("class",k===broken?"broken":"")})}
+function reset(){sel=[];broken=-1;pathEdges=[];clear();brk.disabled=true;say.textContent="> pick a starting router"}
+function dij(s,t){var d=[],prev=[],done=[],order=[],k;for(k=0;k<N.length;k++){d[k]=Infinity;prev[k]=-1;done[k]=false}d[s]=0;
+for(;;){var u=-1;for(k=0;k<N.length;k++)if(!done[k]&&d[k]<Infinity&&(u<0||d[k]<d[u]))u=k;if(u<0)break;done[u]=true;order.push(u);if(u===t)break;
+E.forEach(function(e,ei){if(ei===broken)return;var v=e[0]===u?e[1]:e[1]===u?e[0]:-1;if(v<0||done[v])return;if(d[u]+e[2]<d[v]){d[v]=d[u]+e[2];prev[v]=u}})}
+var path=[];if(d[t]<Infinity){for(k=t;k>=0;k=prev[k])path.unshift(k)}return{path:path,order:order,cost:d[t]}}
+function edgeOf(a,b){for(var k=0;k<E.length;k++)if((E[k][0]===a&&E[k][1]===b)||(E[k][0]===b&&E[k][1]===a))return k}
+function run(){clear();var r=dij(sel[0],sel[1]);
+nodes[sel[0]].classList.add("sel");
+r.order.forEach(function(n,k){timers.push(setTimeout(function(){nodes[n].classList.add("vis")},still?0:k*170))});
+timers.push(setTimeout(function(){
+if(!r.path.length){say.textContent="> no route left. reset and try another pair";brk.disabled=true;return}
+pathEdges=[];for(var k=0;k<r.path.length-1;k++){var ei=edgeOf(r.path[k],r.path[k+1]);pathEdges.push(ei);lines[ei].classList.add("path")}
+nodes[sel[0]].classList.add("sel");nodes[sel[1]].classList.add("end");
+say.textContent="> "+r.path.map(function(n){return"R"+(n+1)}).join(" → ")+"  cost "+r.cost+(broken<0?"  | now break a link":"  | rerouted around the break");
+brk.disabled=broken>=0||pathEdges.length<1},still?0:r.order.length*170+150))}
+function pick(k){if(sel.length===2)reset();if(sel[0]===k)return;sel.push(k);nodes[k].classList.add("sel");
+if(sel.length===1){say.textContent="> now pick a destination"}else{run()}}
+brk.addEventListener("click",function(){if(!pathEdges.length)return;broken=pathEdges[Math.floor(pathEdges.length/2)];run()});
+rst.addEventListener("click",reset);
+})();
+</script>
+</body>
+</html>
